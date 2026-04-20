@@ -1,0 +1,20 @@
+name: Sheets to Trello Integration
+
+on:
+  schedule:
+    # Executa UMA VEZ por dia às 23:50 (11:50 PM) no horário UTC
+    # Para São Paulo (UTC-3): seria ~20:50 horário de Brasília
+    - cron: '50 23 * * *'
+  
+  # Também pode ser disparado manualmente
+  workflow_dispatch:
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Chamar Apps Script
+        run: |
+          curl -X GET "https://script.google.com/macros/s/AKfycbywX7knySpCDVkzV_v0qfxhDW-cATsILnvXqBT8c5-68etLt7F3odkw_vp9ccUkwnSVzQ/exec"
+        continue-on-error: true
